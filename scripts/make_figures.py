@@ -105,28 +105,35 @@ def fig_char_test():
 
 
 def fig_355m_pretrain():
-    """355M 预训练：训练 loss 逐条原始值 + 每 2000 步一次的验证 loss。
-
-    原报告用图的绘图脚本没有留存，这里按 logs/train_medium.log 的原始记录重画，
-    输出文件名带 _regen 后缀，不覆盖报告已引用的 fig_355m_pretrain.png。
-    """
+    """按日志展示 355M 中断前与续训的训练 loss，以及已有验证点。"""
     log = ART / "logs" / "train_medium.log"
-    it_steps, it_loss = [], []
-    ev_steps, ev_train, ev_val = [], [], []
+    training = {}
+    evaluation = {}
     for line in log.read_text(encoding="utf-8", errors="replace").splitlines():
         m = re.match(r"iter (\d+): loss ([0-9.]+),", line)
         if m:
-            it_steps.append(int(m.group(1)))
-            it_loss.append(float(m.group(2)))
+            training[int(m.group(1))] = float(m.group(2))
             continue
         m = re.match(r"step (\d+): train loss ([0-9.]+), val loss ([0-9.]+)", line)
         if m:
-            ev_steps.append(int(m.group(1)))
-            ev_train.append(float(m.group(2)))
-            ev_val.append(float(m.group(3)))
+            evaluation[int(m.group(1))] = float(m.group(3))
+
+    resumed = {}
+    wrapup = ART / "logs" / "train_wrapup.log"
+    for line in wrapup.read_text(encoding="utf-8", errors="replace").splitlines():
+        if line.startswith("=== PRETRAIN EXIT"):
+            break
+        m = re.match(r"iter (\d+): loss ([0-9.]+),", line)
+        if m:
+            resumed[int(m.group(1))] = float(m.group(2))
+
+    it_steps, it_loss = zip(*sorted(training.items()))
+    resumed_steps, resumed_loss = zip(*sorted(resumed.items()))
+    ev_steps, ev_val = zip(*sorted(evaluation.items()))
 
     fig, ax = plt.subplots(figsize=(7.4, 3.2))
-    ax.plot(it_steps, it_loss, color=TRAIN_C, lw=0.6, label="训练 loss（每次记录的单步值）")
+    ax.plot(it_steps, it_loss, color=TRAIN_C, lw=0.6, label="中断前训练 loss（单步）")
+    ax.plot(resumed_steps, resumed_loss, color=ACCENT, lw=0.8, label="恢复后训练 loss（单步）")
     ax.plot(ev_steps, ev_val, color=VAL_C, lw=1.8, marker="o", ms=4, label="验证 loss（每 2000 步）")
     for s, v in zip(ev_steps, ev_val):
         ax.annotate(f"{v:.4f}", xy=(s, v), xytext=(4, 8), textcoords="offset points",

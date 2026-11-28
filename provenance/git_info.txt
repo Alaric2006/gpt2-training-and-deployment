@@ -1,0 +1,2 @@
+3adf61e154c3fe3fca428ad6bc3818b27a3b8291 Wed Nov 12 11:52:34 2025 -0800 Update README to mention nanochat and deprecation
+135bc07555d47b64223c03e3da0bc6571efc6f2a Wed Nov 26 06:46:52 2025 -0700 Revise README for training results and data source

@@ -1,0 +1,26 @@
+{
+  "source": "https://raw.githubusercontent.com/karpathy/char-rnn/master/data/tinyshakespeare/input.txt",
+  "source_sha256": "86c4e6aa9db7c042ec79f339dcb96d42b0075e16b8fc2e86bf0ca57e2dc565ed",
+  "total_chars": 1115394,
+  "vocab_size": 65,
+  "vocab": "\n !$&',-.3:;?ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz",
+  "unseen_in_val_test": [],
+  "splits": {
+    "train": {
+      "chars": 1003854,
+      "tokens": 1003854,
+      "sha256": "6ec305602a99ac2802745a134e1f5e33e2231b4855525b00b9aebb730ac2626f"
+    },
+    "val": {
+      "chars": 55770,
+      "tokens": 55770,
+      "sha256": "42586f62517e6504c04c45990fe22bf8ee50f49f45872a953cbbb645d3b9feae"
+    },
+    "test": {
+      "chars": 55770,
+      "tokens": 55770,
+      "sha256": "d31243866feba5c668b6918f8e73083b9f4fc55ba918bf5562f6d3d61c6d3f75"
+    }
+  },
+  "split_protocol": "contiguous 90% / 5% / 5%; no window crosses split boundaries"
+}

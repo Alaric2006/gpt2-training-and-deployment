@@ -1,0 +1,26 @@
+{
+  "checkpoint": "out-gpt2-medium/ckpt.pt",
+  "iter_num": 7101,
+  "best_val_loss": 3.185084819793701,
+  "model_args": {
+    "n_layer": 24,
+    "n_head": 16,
+    "n_embd": 1024,
+    "block_size": 1024,
+    "bias": false,
+    "vocab_size": 50304,
+    "dropout": 0.0
+  },
+  "parameters": 354599936,
+  "data": "data/finewebEDU_test/test.bin",
+  "data_tokens": 5000000,
+  "block_size": 1024,
+  "batch_size": 8,
+  "evaluated_tokens": 4999168,
+  "loss": 3.0919642018666282,
+  "perplexity": 22.020287815878472,
+  "elapsed_sec": 36.7,
+  "tokens_per_sec": 136341.7,
+  "torch": "2.5.0+cu124",
+  "device": "NVIDIA GeForce RTX 4090"
+}

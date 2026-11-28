@@ -1,0 +1,107 @@
+overriding: out_dir = out-sft-round1-rebuild
+overriding: max_iters = 2000
+overriding: lr_decay_iters = 2000
+overriding: warmup_iters = 50
+overriding: eval_interval = 50
+overriding: save_interval = 0
+overriding: log_interval = 50
+overriding: loss_mask = 1
+loaded data/sft/train.bin: 5,075,123 tokens
+loaded data/sft/val.bin: 104,533 tokens
+initializing from pretrained out-gpt2-medium/ckpt.pt
+/root/nanoGPT/train_sft_ablation.py:173: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  pre = torch.load(pretrained_ckpt, map_location=device)
+number of parameters: 353.55M
+/root/nanoGPT/train_sft_ablation.py:192: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.
+  scaler = torch.cuda.amp.GradScaler(enabled=(dtype == 'float16'))
+num decayed parameter tensors: 98, with 354,025,472 parameters
+num non-decayed parameter tensors: 49, with 50,176 parameters
+using fused AdamW: True
+SFT start: iter_num=0, batch=8x4x512 = 16,384 tok/step, lr=3e-05, loss_mask=1
+step 0: train loss 2.5446, val loss 2.5784
+iter 0: loss 2.5559, lr 5.88e-07, time 17291ms
+step 50: train loss 2.1548, val loss 2.2483
+saving checkpoint to out-sft-round1-rebuild/ckpt_best.pt (iter_num=50, best val)
+iter 50: loss 2.1848, lr 3.00e-05, time 6835ms
+step 100: train loss 2.0705, val loss 2.1551
+saving checkpoint to out-sft-round1-rebuild/ckpt_best.pt (iter_num=100, best val)
+iter 100: loss 1.9519, lr 3.00e-05, time 8660ms
+step 150: train loss 2.0399, val loss 2.1835
+iter 150: loss 2.1388, lr 2.98e-05, time 1699ms
+step 200: train loss 1.9986, val loss 2.1452
+saving checkpoint to out-sft-round1-rebuild/ckpt_best.pt (iter_num=200, best val)
+iter 200: loss 2.0278, lr 2.96e-05, time 9027ms
+step 250: train loss 1.9294, val loss 2.1090
+saving checkpoint to out-sft-round1-rebuild/ckpt_best.pt (iter_num=250, best val)
+iter 250: loss 1.9855, lr 2.93e-05, time 8602ms
+step 300: train loss 1.9152, val loss 2.1170
+iter 300: loss 1.7391, lr 2.89e-05, time 1693ms
+step 350: train loss 1.8204, val loss 2.1179
+iter 350: loss 1.8465, lr 2.85e-05, time 1692ms
+step 400: train loss 1.8206, val loss 2.1527
+iter 400: loss 1.7127, lr 2.79e-05, time 1698ms
+step 450: train loss 1.7813, val loss 2.1188
+iter 450: loss 1.8983, lr 2.73e-05, time 1691ms
+step 500: train loss 1.7541, val loss 2.1462
+iter 500: loss 1.8236, lr 2.66e-05, time 1693ms
+step 550: train loss 1.7004, val loss 2.1214
+iter 550: loss 1.6310, lr 2.59e-05, time 1691ms
+step 600: train loss 1.6797, val loss 2.1666
+iter 600: loss 1.6131, lr 2.50e-05, time 1695ms
+step 650: train loss 1.6768, val loss 2.1575
+iter 650: loss 1.6624, lr 2.42e-05, time 1693ms
+step 700: train loss 1.6208, val loss 2.1303
+iter 700: loss 1.4064, lr 2.32e-05, time 1693ms
+step 750: train loss 1.5382, val loss 2.1831
+iter 750: loss 1.4930, lr 2.23e-05, time 1693ms
+step 800: train loss 1.5948, val loss 2.1965
+iter 800: loss 1.5088, lr 2.13e-05, time 1693ms
+step 850: train loss 1.5053, val loss 2.1682
+iter 850: loss 1.5559, lr 2.03e-05, time 1697ms
+step 900: train loss 1.4453, val loss 2.2124
+iter 900: loss 1.2523, lr 1.92e-05, time 1723ms
+step 950: train loss 1.5037, val loss 2.1576
+iter 950: loss 1.4116, lr 1.81e-05, time 1698ms
+step 1000: train loss 1.3839, val loss 2.1544
+iter 1000: loss 1.5178, lr 1.70e-05, time 1702ms
+step 1050: train loss 1.4196, val loss 2.2700
+iter 1050: loss 1.4117, lr 1.60e-05, time 1697ms
+step 1100: train loss 1.3628, val loss 2.1999
+iter 1100: loss 1.3799, lr 1.49e-05, time 1695ms
+step 1150: train loss 1.3930, val loss 2.1979
+iter 1150: loss 1.4700, lr 1.38e-05, time 1701ms
+step 1200: train loss 1.3721, val loss 2.2125
+iter 1200: loss 1.5953, lr 1.27e-05, time 1700ms
+step 1250: train loss 1.3213, val loss 2.2061
+iter 1250: loss 1.2446, lr 1.17e-05, time 1701ms
+step 1300: train loss 1.2876, val loss 2.2112
+iter 1300: loss 1.1382, lr 1.07e-05, time 2034ms
+step 1350: train loss 1.3144, val loss 2.3078
+iter 1350: loss 1.5066, lr 9.75e-06, time 1696ms
+step 1400: train loss 1.2882, val loss 2.2637
+iter 1400: loss 1.1819, lr 8.83e-06, time 1717ms
+step 1450: train loss 1.2871, val loss 2.2944
+iter 1450: loss 1.3817, lr 7.96e-06, time 1704ms
+step 1500: train loss 1.2351, val loss 2.2286
+iter 1500: loss 1.1376, lr 7.15e-06, time 1694ms
+step 1550: train loss 1.2380, val loss 2.3174
+iter 1550: loss 1.2344, lr 6.40e-06, time 1723ms
+step 1600: train loss 1.2404, val loss 2.2936
+iter 1600: loss 1.4747, lr 5.71e-06, time 1694ms
+step 1650: train loss 1.2098, val loss 2.2961
+iter 1650: loss 1.2317, lr 5.09e-06, time 1694ms
+step 1700: train loss 1.1774, val loss 2.2835
+iter 1700: loss 1.2886, lr 4.55e-06, time 1693ms
+step 1750: train loss 1.2256, val loss 2.3183
+iter 1750: loss 1.2688, lr 4.08e-06, time 1691ms
+step 1800: train loss 1.1895, val loss 2.2856
+iter 1800: loss 1.1207, lr 3.69e-06, time 1692ms
+step 1850: train loss 1.1813, val loss 2.2993
+iter 1850: loss 1.1069, lr 3.39e-06, time 1698ms
+step 1900: train loss 1.1943, val loss 2.3189
+iter 1900: loss 1.0700, lr 3.17e-06, time 1695ms
+step 1950: train loss 1.1736, val loss 2.3781
+iter 1950: loss 1.1814, lr 3.04e-06, time 1694ms
+step 2000: train loss 1.1796, val loss 2.3063
+iter 2000: loss 1.1226, lr 3.00e-06, time 1695ms
+saving checkpoint to out-sft-round1-rebuild/ckpt.pt (iter_num=2001, final)

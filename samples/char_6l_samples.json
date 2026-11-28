@@ -1,0 +1,40 @@
+{
+  "checkpoint": "out-char-6l-best/ckpt.pt",
+  "iter_num": 1750,
+  "params": 10745088,
+  "temperature": 0.8,
+  "top_k": 200,
+  "max_new_tokens": 200,
+  "samples": [
+    {
+      "prompt": "ROMEO:",
+      "seed": 1337,
+      "text": "ROMEO:\nNow, by this wrong'd with them again.\nBut they are not the gates such at the world:\nThe cedal hoate are not a king's rezord;\nBut thereof is my covert's will, even well not will it.\n\nBENVOLIO:\nBe it p"
+    },
+    {
+      "prompt": "ROMEO:",
+      "seed": 2026,
+      "text": "ROMEO:\nThink you, but if some very love me not?\nFarewell, gallope not; we will weep.\n\nROMEO:\nYet may be there king.\n\nBENVOLIO:\nGo, gentle Claudio, that we must go.\n\nMERCUTIO:\nIn there world, when we have re"
+    },
+    {
+      "prompt": "KING HENRY VI:",
+      "seed": 1337,
+      "text": "KING HENRY VI:\nYou have no coward to long the duke?\n\nBUCKINGHAM:\nOn this all all the hapless queen you hear.\n\nHath sworn my father, when my daughter's life\nBecome the war, and if ever I heard it be revenged,\nWhich "
+    },
+    {
+      "prompt": "KING HENRY VI:",
+      "seed": 2026,
+      "text": "KING HENRY VI:\n\nKING EDWARD IV:\nO, but still to my conscienced and depart.\n\nKING EDWARD IV:\nNay, farewell, to London shall be right,\nAnd we will tell the king we die to be proud.\n\nEDWARD:\nAre you put the man that w"
+    },
+    {
+      "prompt": "To be, or not to be",
+      "seed": 1337,
+      "text": "To be, or not to be sleeping of cowardice.\n\nSecond Gentleman:\nHe hath ready to take him forth foul and tears, did\nhim enough, and he's a winking another to time\nhim to the war, and if ever he will it be revenged,\nhe kno"
+    },
+    {
+      "prompt": "To be, or not to be",
+      "seed": 2026,
+      "text": "To be, or not to be abide\nThe market-remember-sheating burnt with death,\nO'er god-day alack, and though priject to come,\nThat thou hast not smorr'd to us to the state,\nThat have not true that prophecy thousand shalt be\n"
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "checkpoint": "out-char-4l-best/ckpt.pt",
+  "iter_num": 2750,
+  "params": 7204608,
+  "temperature": 0.8,
+  "top_k": 200,
+  "max_new_tokens": 200,
+  "samples": [
+    {
+      "prompt": "ROMEO:",
+      "seed": 1337,
+      "text": "ROMEO:\nAll that did swear that fear me in thy behalf.\nStill thou all and bar thy foul sword.\nWhere is was, away! what fares of hence, or shall win\nThis vain world, and in the neck that Henry lives,\nHow the "
+    },
+    {
+      "prompt": "ROMEO:",
+      "seed": 2026,
+      "text": "ROMEO:\n\nMERCUTIO:\nWhen I should speak by this wind, which green\nand attend action whom I fear, though the house to\ncome to thee more for than that thou wilt have married\nmy best note to hear my wife and I w"
+    },
+    {
+      "prompt": "KING HENRY VI:",
+      "seed": 1337,
+      "text": "KING HENRY VI:\nAll that did swear that fear me in thy behalf.\nStill thou all and bar that I will be thy witness,\nBut when I defy thee, I must be so.\n\nGLOUCESTER:\nYoung like thy father had slain, and lo thee,\nWhich "
+    },
+    {
+      "prompt": "KING HENRY VI:",
+      "seed": 2026,
+      "text": "KING HENRY VI:\n\nKING EDWARD IV:\nAnd thou shalt be still wish me engaoler.\nBut when at the promise prince my true heart\nIs she are so well, well doubt, I fear:\nI see her by the house of York, to her,\nAnd he shall re"
+    },
+    {
+      "prompt": "To be, or not to be",
+      "seed": 1337,
+      "text": "To be, or not to be crown'd by wind;\nBut so far is a senseless of a virtue,\nBecause he would have quickly been that any mouth,\nAnd for a wizard with the toffice of the world\nWhich wither'd his that Henry lost was done t"
+    },
+    {
+      "prompt": "To be, or not to be",
+      "seed": 2026,
+      "text": "To be, or not to be absolved by his friends.\nWhat is't but when thou canst speak? thou lack'st provokest,\nAnd many conducts that general is now,\nBut when thou art so too great, when thy beauty too lord,\nWhich we have re"
+    }
+  ]
+}

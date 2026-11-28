@@ -1,0 +1,43 @@
+{
+  "checkpoint": "out-char-4l-best/ckpt.pt",
+  "iter_num": 2750,
+  "best_val_loss": 1.376104474067688,
+  "model_args": {
+    "n_layer": 4,
+    "n_head": 6,
+    "n_embd": 384,
+    "block_size": 256,
+    "bias": false,
+    "vocab_size": 65,
+    "dropout": 0.2
+  },
+  "parameters": 7204608,
+  "metrics": {
+    "train": {
+      "loss": 1.0348379470292053,
+      "perplexity": 2.814650076257467,
+      "tokens": 1003776
+    },
+    "val": {
+      "loss": 1.3787694834344397,
+      "perplexity": 3.9700134533020974,
+      "tokens": 55552
+    },
+    "test": {
+      "loss": 1.5771281158869168,
+      "perplexity": 4.841032942775116,
+      "tokens": 55552
+    }
+  },
+  "generation": {
+    "prompt": "ROMEO:",
+    "seed": 1337,
+    "temperature": 0.8,
+    "top_k": 200,
+    "max_new_tokens": 300,
+    "sample": "ROMEO:\nAll that did swear that fear me in thy behalf.\nStill thou all and bar thy foul sword.\nWhere is was, away! what fares of hence, or shall win\nThis vain world, and in the neck that Henry lives,\nHow the next wayward well and tears thee, on him sprangle,\nAnd why he's a shepherd's lady's death, and tell "
+  },
+  "device": "NVIDIA GeForce RTX 4090",
+  "torch": "2.5.0+cu124",
+  "time": "2026-11-28 11:41:10"
+}

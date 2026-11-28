@@ -1,0 +1,12 @@
+{
+  "checkpoint": "out-sft-ablation-full/ckpt_best.pt",
+  "iter_num": 550,
+  "loss_mask": 0,
+  "answer_loss": 2.1109005511470613,
+  "answer_ppl": 8.255672593411367,
+  "answer_tokens": 61080,
+  "full_loss": 1.7120039803641183,
+  "full_ppl": 5.54005251726021,
+  "full_tokens": 103936,
+  "elapsed_sec": 1.3
+}

@@ -1,0 +1,48 @@
+{
+  "purpose": "本轮独立复评：用包内权重在 CPU/fp32 上重跑，核对 results/char_*_eval.json 的原始 CUDA 记录",
+  "command": "python scripts/eval_char.py --ckpt checkpoints/char_6l_model.pt --out results/recheck_char_6l_cpu.json",
+  "device_env": "Windows 11 / Python 3.11.18 conda dsforge / PyTorch 2.15.0+cpu / numpy 2.4.6 / CUDA 不可用",
+  "seed": 1337,
+  "checkpoint": "checkpoints/char_6l_model.pt",
+  "iter_num": 1750,
+  "best_val_loss": 1.380869746208191,
+  "model_args": {
+    "n_layer": 6,
+    "n_head": 6,
+    "n_embd": 384,
+    "block_size": 256,
+    "bias": false,
+    "vocab_size": 65,
+    "dropout": 0.2
+  },
+  "parameters": 10745088,
+  "metrics": {
+    "train": {
+      "loss": 1.0959848590238883,
+      "perplexity": 2.9921280570840114,
+      "tokens": 1003776
+    },
+    "val": {
+      "loss": 1.3789681992772538,
+      "perplexity": 3.970802436260564,
+      "tokens": 55552
+    },
+    "test": {
+      "loss": 1.5395050048828125,
+      "perplexity": 4.662281892945369,
+      "tokens": 55552
+    }
+  },
+  "evaluation_protocol": "每个分区单独处理：按 block_size 不重叠切窗（stride=block_size），窗口末尾不足 block_size+1 的尾段丢弃；loss 为按有效目标 token 加权的交叉熵总和/总 token 数",
+  "generation": {
+    "prompt": "ROMEO:",
+    "seed": 1337,
+    "temperature": 0.8,
+    "top_k": 200,
+    "max_new_tokens": 300,
+    "sample": "ROMEO:\nHe was men'd revengeful tears,\nShall she share our love to tears straight that was means.\nWhere, wicked our hands? and where are they are bawd?\nWill you be all put to her dream?\n\nLEONTES:\nWhat are you?\n\nPOLIXENES:\nHere's a husband's thing, to make Rome would\nI would have forgot a father's worse.\n\nF"
+  },
+  "device": "cpu",
+  "torch": "2.15.0+cpu",
+  "time": "2026-11-28 17:23:21"
+}

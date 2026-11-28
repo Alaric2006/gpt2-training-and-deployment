@@ -1,0 +1,43 @@
+diff --git a/train_gpt2_4090_90min_3_25loss.py b/train_gpt2_4090_90min_3_25loss.py
+index adfaa96..ba1df2f 100644
+--- a/train_gpt2_4090_90min_3_25loss.py
++++ b/train_gpt2_4090_90min_3_25loss.py
+@@ -29,12 +29,13 @@ except ImportError:
+     sys.exit(1)
+ 
+ import torch._dynamo as dynamo
++dynamo.config.suppress_errors = True  # fallback to eager on compile errors (torch 2.5 compat)
+ from torch.nn.attention.flex_attention import flex_attention, create_block_mask
+ 
+ # Set recompile limit slightly higher for dynamic window sizing
+-dynamo.config.recompile_limit = 128
+-flex_attention = torch.compile(flex_attention, dynamic=False)
+-create_block_mask = torch.compile(create_block_mask, dynamic=False)
++dynamo.config.cache_size_limit = 128
++flex_attention = flex_attention  # keep eager (torch.compile conflicts with nested mask fn in torch 2.5)
++create_block_mask = create_block_mask  # keep eager
+ 
+ # -----------------------------------------------------------------------------
+ # 2. Optimizer (Muon)
+@@ -296,7 +297,7 @@ class Hyperparameters:
+     input_val_bin: str = 'data/finewebEDU/fineweb_edu_val_*.bin'
+     batch_size: int = 16
+     sequence_length: int = 32 * 1024
+-    num_iterations: int = 1750
++    num_iterations: int = 1200
+     warmup_iters: int = 0
+     cooldown_iters: int = 640
+ 
+@@ -471,4 +472,10 @@ for step in range(args.num_iterations + 1):
+     t0 = time.time()
+     
+     if step == args.num_iterations: 
+-        break
+\ No newline at end of file
++        break
++# === Save final weights (unwrap torch.compile if present) ===
++save_path = "/root/nanoGPT_1GPU_SPEEDRUN/gpt2_124m_final.pt"
++_state = model._orig_mod.state_dict() if hasattr(model, "_orig_mod") else model.state_dict()
++torch.save(_state, save_path)
++print("=== MODEL SAVED SUCCESSFULLY ===")
++print(f"=== saved to {save_path} ({os.path.getsize(save_path) / 1e6:.1f} MB) ===")

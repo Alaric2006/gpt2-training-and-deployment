@@ -1,0 +1,23 @@
+{
+  "model_args": {
+    "n_layer": 6,
+    "n_head": 6,
+    "n_embd": 384,
+    "block_size": 256,
+    "bias": false,
+    "vocab_size": 65,
+    "dropout": 0.2
+  },
+  "iter_num": 1750,
+  "best_val_loss": 1.380869746208191,
+  "parameters": 10745088,
+  "parameters_note": "总参数=可训练参数=10,745,088。依据：logs/char_6l_best.log 中 decayed 10,740,096 + non-decayed 4,992，以及 checkpoints/char_6l_model.pt 加载后 sum(p.numel())=10,745,088。旧派生副本误记为 10,770,048，原因是按未绑定权重额外计入了一份 wte（65×384=24,960）；nanoGPT 的 transformer.wte 与 lm_head 共享同一张量（model.py 第 138 行 weight tying），只应计一次。",
+  "parameters_derived_old": 10770048,
+  "vocab_size_breakdown": {
+    "wte_lm_head_tied": 24960,
+    "wpe": 98304,
+    "per_layer": 1658880,
+    "n_layer": 6,
+    "ln_f": 768
+  }
+}

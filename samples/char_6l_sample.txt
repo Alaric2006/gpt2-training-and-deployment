@@ -1,0 +1,14 @@
+﻿prompt=ROMEO:
+seed=1337, temperature=0.8, top_k=200, max_new_tokens=300
+
+ROMEO:
+Now, by this wrong'd with them again.
+But they are not the gates such at the world:
+The cedal hoate are not a king's rezord;
+But thereof is my covert's will, even well not will it.
+
+BENVOLIO:
+Be it possible with selfsame tears them, once how
+Such as she would love us to do't, and whom
+I should that
+

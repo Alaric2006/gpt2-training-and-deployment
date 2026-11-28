@@ -1,0 +1,12 @@
+{
+  "checkpoint": "out-sft-round1-rebuild/ckpt_best.pt",
+  "iter_num": 250,
+  "loss_mask": 1,
+  "answer_loss": 2.141181399202378,
+  "answer_ppl": 8.509484791407871,
+  "answer_tokens": 61080,
+  "full_loss": 2.7927407607656396,
+  "full_ppl": 16.32570338762417,
+  "full_tokens": 103936,
+  "elapsed_sec": 1.3
+}

@@ -1,0 +1,855 @@
+=== WRAPUP START 2026年 11月 12日 星期四 00:54:48 CST | pre 92min / sft 55min ===
+Overriding config with config/train_gpt2_medium.py:
+# GPT-2 Medium (355M) 预训练配置：24 层 / 16 头 / 1024 维，finewebEDU 2.5B tokens
+# 用法: python train.py config/train_gpt2_medium.py
+
+# I/O
+out_dir = 'out-gpt2-medium'
+eval_interval = 2000
+eval_iters = 200
+save_interval = 2000   # 每 2000 步落盘 ckpt.pt（model/optimizer/iter_num/best_val_loss）
+log_interval = 1
+always_save_checkpoint = True
+init_from = 'scratch'  # 若 out-gpt2-medium/ckpt.pt 已存在，train.py 会自动切换到续训
+
+# data
+dataset = 'finewebEDU'
+gradient_accumulation_steps = 20
+batch_size = 24
+block_size = 1024
+
+# model（355M）
+n_layer = 24
+n_head = 16
+n_embd = 1024
+dropout = 0.0
+bias = False
+
+# optimizer
+learning_rate = 3e-4
+max_iters = 7100         # 目标 ~3.5B tokens（预算收敛点），留算力给 SFT
+weight_decay = 1e-1
+beta1 = 0.9
+beta2 = 0.95
+grad_clip = 1.0
+
+# learning rate decay
+decay_lr = True
+warmup_iters = 2000
+lr_decay_iters = 7100    # 与 max_iters 对齐，最后 250 步做 LR 退火到 min_lr
+min_lr = 3e-5            # ~= learning_rate/10
+
+# system：bfloat16 兼容 3090（不支持 bf16 的老卡可改 float16 走 GradScaler）
+dtype = 'bfloat16'
+compile = True
+
+Overriding: warmup_iters = 100
+Overriding: save_interval = 300
+tokens per iteration will be: 491,520
+found out-gpt2-medium/ckpt.pt, resuming from it
+Resuming training from out-gpt2-medium
+/root/nanoGPT/train.py:180: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  checkpoint = torch.load(ckpt_path, map_location=device)
+number of parameters: 353.55M
+/root/nanoGPT/train.py:214: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.
+  scaler = torch.cuda.amp.GradScaler(enabled=(dtype == 'float16'))
+num decayed parameter tensors: 98, with 354,549,760 parameters
+num non-decayed parameter tensors: 49, with 50,176 parameters
+using fused AdamW: True
+compiling the model... (takes a ~minute)
+iter 6600: loss 3.0694, time 45230.52ms, mfu -100.00%
+iter 6601: loss 3.2145, time 9346.63ms, mfu -100.00%
+iter 6602: loss 3.2145, time 9844.64ms, mfu -100.00%
+iter 6603: loss 3.0714, time 9887.28ms, mfu -100.00%
+iter 6604: loss 3.1198, time 9914.66ms, mfu -100.00%
+iter 6605: loss 3.1650, time 9944.04ms, mfu 38.39%
+iter 6606: loss 3.0312, time 9956.13ms, mfu 38.39%
+iter 6607: loss 3.0589, time 9959.32ms, mfu 38.38%
+iter 6608: loss 3.0421, time 9972.30ms, mfu 38.37%
+iter 6609: loss 3.0738, time 9972.65ms, mfu 38.36%
+iter 6610: loss 3.1245, time 9977.69ms, mfu 38.35%
+iter 6611: loss 2.9940, time 9981.75ms, mfu 38.34%
+iter 6612: loss 2.9655, time 9983.23ms, mfu 38.33%
+iter 6613: loss 3.0021, time 9983.97ms, mfu 38.32%
+iter 6614: loss 3.1772, time 9987.82ms, mfu 38.31%
+iter 6615: loss 2.9260, time 9988.15ms, mfu 38.30%
+iter 6616: loss 2.9304, time 9988.54ms, mfu 38.29%
+iter 6617: loss 3.1137, time 9987.09ms, mfu 38.29%
+iter 6618: loss 3.0711, time 9986.17ms, mfu 38.28%
+iter 6619: loss 3.0302, time 9985.84ms, mfu 38.28%
+iter 6620: loss 2.9741, time 9983.31ms, mfu 38.27%
+iter 6621: loss 3.0859, time 9979.96ms, mfu 38.27%
+iter 6622: loss 3.1329, time 9980.76ms, mfu 38.27%
+iter 6623: loss 3.0456, time 9980.45ms, mfu 38.27%
+iter 6624: loss 3.1421, time 9951.31ms, mfu 38.28%
+iter 6625: loss 2.9903, time 9927.51ms, mfu 38.29%
+iter 6626: loss 3.0511, time 9949.77ms, mfu 38.30%
+iter 6627: loss 3.1466, time 9960.48ms, mfu 38.30%
+iter 6628: loss 3.1309, time 9965.22ms, mfu 38.31%
+iter 6629: loss 3.1741, time 9965.56ms, mfu 38.31%
+iter 6630: loss 3.1159, time 9966.93ms, mfu 38.31%
+iter 6631: loss 3.0456, time 9972.97ms, mfu 38.30%
+iter 6632: loss 3.1077, time 9977.25ms, mfu 38.30%
+iter 6633: loss 3.0877, time 9976.88ms, mfu 38.30%
+iter 6634: loss 2.9798, time 9974.53ms, mfu 38.29%
+iter 6635: loss 3.1306, time 9976.40ms, mfu 38.29%
+iter 6636: loss 3.1221, time 9975.58ms, mfu 38.29%
+iter 6637: loss 2.8800, time 9973.58ms, mfu 38.29%
+iter 6638: loss 2.9144, time 9971.59ms, mfu 38.29%
+iter 6639: loss 3.1283, time 9973.14ms, mfu 38.29%
+iter 6640: loss 2.9445, time 9974.58ms, mfu 38.29%
+iter 6641: loss 3.0032, time 9972.87ms, mfu 38.28%
+iter 6642: loss 3.1337, time 9972.17ms, mfu 38.28%
+iter 6643: loss 3.0223, time 9980.09ms, mfu 38.28%
+iter 6644: loss 3.0049, time 10203.97ms, mfu 38.19%
+iter 6645: loss 3.1533, time 10039.53ms, mfu 38.18%
+iter 6646: loss 2.9739, time 9995.89ms, mfu 38.18%
+iter 6647: loss 3.1029, time 9812.20ms, mfu 38.25%
+iter 6648: loss 2.9343, time 9897.48ms, mfu 38.28%
+iter 6649: loss 2.9455, time 9949.26ms, mfu 38.29%
+iter 6650: loss 3.0881, time 9959.33ms, mfu 38.30%
+iter 6651: loss 3.0095, time 9961.56ms, mfu 38.30%
+iter 6652: loss 3.0077, time 9964.21ms, mfu 38.30%
+iter 6653: loss 3.0554, time 9968.56ms, mfu 38.30%
+iter 6654: loss 3.1031, time 9973.10ms, mfu 38.30%
+iter 6655: loss 3.0150, time 9970.19ms, mfu 38.30%
+iter 6656: loss 3.0448, time 9973.34ms, mfu 38.30%
+iter 6657: loss 3.0713, time 10005.89ms, mfu 38.28%
+iter 6658: loss 3.1193, time 9994.55ms, mfu 38.27%
+iter 6659: loss 3.1618, time 9987.52ms, mfu 38.27%
+iter 6660: loss 2.9406, time 9983.29ms, mfu 38.27%
+iter 6661: loss 3.1438, time 9982.87ms, mfu 38.26%
+iter 6662: loss 2.9180, time 9980.54ms, mfu 38.26%
+iter 6663: loss 3.1756, time 9982.48ms, mfu 38.26%
+iter 6664: loss 2.9949, time 9984.80ms, mfu 38.26%
+iter 6665: loss 3.1267, time 9984.41ms, mfu 38.26%
+iter 6666: loss 2.9498, time 9984.22ms, mfu 38.25%
+iter 6667: loss 2.9977, time 9984.17ms, mfu 38.25%
+iter 6668: loss 3.0412, time 9983.29ms, mfu 38.25%
+iter 6669: loss 3.0605, time 9983.01ms, mfu 38.25%
+iter 6670: loss 2.9574, time 9984.43ms, mfu 38.25%
+iter 6671: loss 2.9729, time 9981.11ms, mfu 38.25%
+iter 6672: loss 3.0249, time 9981.59ms, mfu 38.25%
+iter 6673: loss 3.1826, time 9978.93ms, mfu 38.25%
+iter 6674: loss 3.0152, time 9977.90ms, mfu 38.25%
+iter 6675: loss 2.8818, time 9979.66ms, mfu 38.25%
+iter 6676: loss 2.9863, time 9977.22ms, mfu 38.25%
+iter 6677: loss 3.0400, time 9977.39ms, mfu 38.25%
+iter 6678: loss 2.9003, time 9975.82ms, mfu 38.25%
+iter 6679: loss 2.9203, time 9975.03ms, mfu 38.26%
+iter 6680: loss 3.0718, time 9974.95ms, mfu 38.26%
+iter 6681: loss 2.9880, time 9974.75ms, mfu 38.26%
+iter 6682: loss 2.8956, time 9977.48ms, mfu 38.26%
+iter 6683: loss 3.0818, time 9976.46ms, mfu 38.26%
+iter 6684: loss 2.9657, time 9975.34ms, mfu 38.26%
+iter 6685: loss 3.0406, time 9976.26ms, mfu 38.26%
+iter 6686: loss 3.1156, time 9977.17ms, mfu 38.26%
+iter 6687: loss 3.0024, time 9978.42ms, mfu 38.26%
+iter 6688: loss 2.9884, time 9973.28ms, mfu 38.26%
+iter 6689: loss 2.9764, time 9973.84ms, mfu 38.26%
+iter 6690: loss 2.9058, time 9975.23ms, mfu 38.27%
+iter 6691: loss 3.0114, time 9975.96ms, mfu 38.27%
+iter 6692: loss 3.0159, time 9975.92ms, mfu 38.27%
+iter 6693: loss 2.9580, time 9974.80ms, mfu 38.27%
+iter 6694: loss 3.1177, time 9972.43ms, mfu 38.27%
+iter 6695: loss 2.9916, time 9977.63ms, mfu 38.27%
+iter 6696: loss 3.1402, time 9976.60ms, mfu 38.27%
+iter 6697: loss 3.0684, time 9976.19ms, mfu 38.27%
+iter 6698: loss 3.0851, time 9980.83ms, mfu 38.27%
+iter 6699: loss 2.9027, time 9979.31ms, mfu 38.26%
+iter 6700: loss 2.9525, time 9980.37ms, mfu 38.26%
+iter 6701: loss 3.0312, time 9977.81ms, mfu 38.26%
+iter 6702: loss 3.0838, time 9980.26ms, mfu 38.26%
+iter 6703: loss 3.0098, time 9984.37ms, mfu 38.26%
+iter 6704: loss 3.1035, time 9984.89ms, mfu 38.26%
+iter 6705: loss 3.0888, time 9985.31ms, mfu 38.25%
+iter 6706: loss 3.0655, time 9986.30ms, mfu 38.25%
+iter 6707: loss 3.0243, time 9982.14ms, mfu 38.25%
+iter 6708: loss 3.0456, time 9983.05ms, mfu 38.25%
+iter 6709: loss 3.0010, time 9983.64ms, mfu 38.25%
+iter 6710: loss 3.0557, time 9983.51ms, mfu 38.25%
+iter 6711: loss 3.0873, time 9980.46ms, mfu 38.25%
+iter 6712: loss 2.9985, time 9978.67ms, mfu 38.25%
+iter 6713: loss 3.0819, time 9980.30ms, mfu 38.25%
+iter 6714: loss 3.0283, time 9977.98ms, mfu 38.25%
+iter 6715: loss 3.0482, time 9981.29ms, mfu 38.25%
+iter 6716: loss 2.9605, time 9979.26ms, mfu 38.25%
+iter 6717: loss 2.9979, time 9980.92ms, mfu 38.25%
+iter 6718: loss 3.0294, time 9983.71ms, mfu 38.25%
+iter 6719: loss 3.1537, time 9984.29ms, mfu 38.25%
+iter 6720: loss 2.9516, time 9985.85ms, mfu 38.25%
+iter 6721: loss 3.1762, time 9984.22ms, mfu 38.25%
+iter 6722: loss 2.9229, time 9984.12ms, mfu 38.24%
+iter 6723: loss 3.1129, time 9986.26ms, mfu 38.24%
+iter 6724: loss 2.9696, time 9985.06ms, mfu 38.24%
+iter 6725: loss 3.0253, time 9993.23ms, mfu 38.24%
+iter 6726: loss 2.9955, time 9994.09ms, mfu 38.23%
+iter 6727: loss 3.1983, time 9993.23ms, mfu 38.23%
+iter 6728: loss 3.1226, time 9980.64ms, mfu 38.23%
+iter 6729: loss 3.0119, time 9973.46ms, mfu 38.24%
+iter 6730: loss 2.9965, time 9968.94ms, mfu 38.24%
+iter 6731: loss 2.7499, time 9967.88ms, mfu 38.25%
+iter 6732: loss 3.0753, time 9968.73ms, mfu 38.25%
+iter 6733: loss 3.0931, time 9972.74ms, mfu 38.26%
+iter 6734: loss 3.0273, time 9970.51ms, mfu 38.26%
+iter 6735: loss 3.0501, time 9970.67ms, mfu 38.26%
+iter 6736: loss 3.0778, time 9973.61ms, mfu 38.26%
+iter 6737: loss 3.1445, time 9977.26ms, mfu 38.26%
+iter 6738: loss 2.9485, time 9982.01ms, mfu 38.26%
+iter 6739: loss 3.1141, time 9982.66ms, mfu 38.26%
+iter 6740: loss 3.0674, time 9986.49ms, mfu 38.26%
+iter 6741: loss 3.1399, time 9987.10ms, mfu 38.25%
+iter 6742: loss 3.0755, time 9990.04ms, mfu 38.25%
+iter 6743: loss 3.1024, time 9987.71ms, mfu 38.25%
+iter 6744: loss 3.0238, time 9987.09ms, mfu 38.24%
+iter 6745: loss 3.1105, time 9990.35ms, mfu 38.24%
+iter 6746: loss 3.0416, time 9989.82ms, mfu 38.24%
+iter 6747: loss 3.0303, time 9991.44ms, mfu 38.24%
+iter 6748: loss 3.0091, time 9991.25ms, mfu 38.23%
+iter 6749: loss 3.1162, time 9988.09ms, mfu 38.23%
+iter 6750: loss 2.9259, time 9983.64ms, mfu 38.23%
+iter 6751: loss 3.0915, time 9978.88ms, mfu 38.24%
+iter 6752: loss 2.9928, time 9978.02ms, mfu 38.24%
+iter 6753: loss 3.1622, time 9977.26ms, mfu 38.24%
+iter 6754: loss 3.0307, time 9979.17ms, mfu 38.24%
+iter 6755: loss 3.0100, time 9977.53ms, mfu 38.24%
+iter 6756: loss 3.0671, time 9977.42ms, mfu 38.25%
+iter 6757: loss 2.9460, time 9978.26ms, mfu 38.25%
+iter 6758: loss 3.1564, time 9977.03ms, mfu 38.25%
+iter 6759: loss 3.0427, time 9977.70ms, mfu 38.25%
+iter 6760: loss 3.0578, time 9978.57ms, mfu 38.25%
+iter 6761: loss 3.0025, time 9981.39ms, mfu 38.25%
+iter 6762: loss 2.9336, time 9985.34ms, mfu 38.25%
+iter 6763: loss 3.0117, time 9985.23ms, mfu 38.25%
+iter 6764: loss 3.1148, time 9979.25ms, mfu 38.25%
+iter 6765: loss 3.0017, time 9982.11ms, mfu 38.25%
+iter 6766: loss 2.9721, time 9983.65ms, mfu 38.25%
+iter 6767: loss 3.0234, time 9988.29ms, mfu 38.24%
+iter 6768: loss 2.9718, time 9987.52ms, mfu 38.24%
+iter 6769: loss 2.9935, time 9985.91ms, mfu 38.24%
+iter 6770: loss 3.0777, time 9986.25ms, mfu 38.24%
+iter 6771: loss 3.1161, time 9987.71ms, mfu 38.24%
+iter 6772: loss 3.0485, time 9983.79ms, mfu 38.24%
+iter 6773: loss 3.0202, time 9981.20ms, mfu 38.24%
+iter 6774: loss 3.0307, time 9980.55ms, mfu 38.24%
+iter 6775: loss 2.9075, time 9982.30ms, mfu 38.24%
+iter 6776: loss 2.9283, time 9980.81ms, mfu 38.24%
+iter 6777: loss 3.0827, time 9980.02ms, mfu 38.24%
+iter 6778: loss 3.0366, time 9979.91ms, mfu 38.24%
+iter 6779: loss 2.8830, time 9976.58ms, mfu 38.25%
+iter 6780: loss 2.9164, time 9978.27ms, mfu 38.25%
+iter 6781: loss 3.0419, time 9980.04ms, mfu 38.25%
+iter 6782: loss 3.0433, time 9984.51ms, mfu 38.25%
+iter 6783: loss 3.0556, time 9986.02ms, mfu 38.24%
+iter 6784: loss 3.0662, time 9973.23ms, mfu 38.25%
+iter 6785: loss 3.0567, time 9968.65ms, mfu 38.25%
+iter 6786: loss 2.9041, time 9969.37ms, mfu 38.26%
+iter 6787: loss 3.0351, time 9966.50ms, mfu 38.26%
+iter 6788: loss 3.0886, time 9967.02ms, mfu 38.27%
+iter 6789: loss 2.9748, time 9967.42ms, mfu 38.27%
+iter 6790: loss 3.0598, time 9972.02ms, mfu 38.27%
+iter 6791: loss 2.9441, time 9976.82ms, mfu 38.27%
+iter 6792: loss 2.9911, time 9979.52ms, mfu 38.27%
+iter 6793: loss 3.0673, time 9979.92ms, mfu 38.27%
+iter 6794: loss 2.9898, time 9976.69ms, mfu 38.27%
+iter 6795: loss 2.9103, time 9977.94ms, mfu 38.27%
+iter 6796: loss 3.0485, time 9980.24ms, mfu 38.26%
+iter 6797: loss 3.0261, time 9981.58ms, mfu 38.26%
+iter 6798: loss 3.0060, time 9982.16ms, mfu 38.26%
+iter 6799: loss 3.0187, time 9976.84ms, mfu 38.26%
+iter 6800: loss 3.1659, time 9976.38ms, mfu 38.26%
+iter 6801: loss 3.0034, time 9977.25ms, mfu 38.26%
+iter 6802: loss 3.0560, time 9976.10ms, mfu 38.26%
+iter 6803: loss 3.0459, time 9974.78ms, mfu 38.26%
+iter 6804: loss 2.9600, time 9976.48ms, mfu 38.26%
+iter 6805: loss 2.8911, time 9978.51ms, mfu 38.26%
+iter 6806: loss 3.0392, time 9977.85ms, mfu 38.26%
+iter 6807: loss 3.0999, time 9978.66ms, mfu 38.26%
+iter 6808: loss 3.0114, time 9974.10ms, mfu 38.26%
+iter 6809: loss 3.0472, time 9977.57ms, mfu 38.26%
+iter 6810: loss 2.9854, time 9978.64ms, mfu 38.26%
+iter 6811: loss 3.0573, time 9978.91ms, mfu 38.26%
+iter 6812: loss 3.0108, time 9977.15ms, mfu 38.26%
+iter 6813: loss 2.9522, time 9975.88ms, mfu 38.26%
+iter 6814: loss 2.9917, time 9975.41ms, mfu 38.26%
+iter 6815: loss 2.9931, time 9975.27ms, mfu 38.26%
+iter 6816: loss 3.1660, time 9978.75ms, mfu 38.26%
+iter 6817: loss 3.0070, time 9975.74ms, mfu 38.26%
+iter 6818: loss 2.9821, time 9975.96ms, mfu 38.26%
+iter 6819: loss 2.9572, time 9976.24ms, mfu 38.27%
+iter 6820: loss 2.9824, time 9978.26ms, mfu 38.26%
+iter 6821: loss 3.0162, time 9976.05ms, mfu 38.26%
+iter 6822: loss 2.9183, time 9974.43ms, mfu 38.27%
+iter 6823: loss 3.0034, time 9975.72ms, mfu 38.27%
+iter 6824: loss 2.8264, time 9976.08ms, mfu 38.27%
+iter 6825: loss 3.0760, time 9979.31ms, mfu 38.27%
+iter 6826: loss 3.2020, time 9978.04ms, mfu 38.26%
+iter 6827: loss 3.0273, time 9978.46ms, mfu 38.26%
+iter 6828: loss 2.9768, time 9978.28ms, mfu 38.26%
+iter 6829: loss 3.0665, time 9979.70ms, mfu 38.26%
+iter 6830: loss 3.1444, time 9979.97ms, mfu 38.26%
+iter 6831: loss 3.0564, time 9981.51ms, mfu 38.26%
+iter 6832: loss 3.0433, time 9981.96ms, mfu 38.26%
+iter 6833: loss 2.9068, time 9984.35ms, mfu 38.26%
+iter 6834: loss 3.0989, time 9983.38ms, mfu 38.25%
+iter 6835: loss 3.1142, time 9983.87ms, mfu 38.25%
+iter 6836: loss 3.1112, time 9981.91ms, mfu 38.25%
+iter 6837: loss 3.0749, time 9982.70ms, mfu 38.25%
+iter 6838: loss 3.0757, time 9982.93ms, mfu 38.25%
+iter 6839: loss 3.0812, time 9980.68ms, mfu 38.25%
+iter 6840: loss 3.0950, time 9978.07ms, mfu 38.25%
+iter 6841: loss 3.0359, time 9978.09ms, mfu 38.25%
+iter 6842: loss 3.0789, time 9979.51ms, mfu 38.25%
+iter 6843: loss 3.0582, time 9978.86ms, mfu 38.25%
+iter 6844: loss 3.1498, time 9978.20ms, mfu 38.25%
+iter 6845: loss 3.0166, time 9979.62ms, mfu 38.25%
+iter 6846: loss 3.1548, time 9974.57ms, mfu 38.26%
+iter 6847: loss 2.9598, time 9975.33ms, mfu 38.26%
+iter 6848: loss 3.1189, time 9974.89ms, mfu 38.26%
+iter 6849: loss 3.1576, time 9971.58ms, mfu 38.26%
+iter 6850: loss 2.8749, time 9973.92ms, mfu 38.26%
+iter 6851: loss 3.1052, time 9972.21ms, mfu 38.26%
+iter 6852: loss 3.1015, time 9973.57ms, mfu 38.27%
+iter 6853: loss 3.0002, time 9970.92ms, mfu 38.27%
+iter 6854: loss 2.8090, time 9969.89ms, mfu 38.27%
+iter 6855: loss 3.0960, time 9972.51ms, mfu 38.27%
+iter 6856: loss 2.9600, time 9973.74ms, mfu 38.27%
+iter 6857: loss 3.0282, time 9975.84ms, mfu 38.27%
+iter 6858: loss 3.0067, time 9975.35ms, mfu 38.27%
+iter 6859: loss 2.9524, time 9978.81ms, mfu 38.27%
+iter 6860: loss 3.0274, time 9980.77ms, mfu 38.27%
+iter 6861: loss 2.9408, time 9980.50ms, mfu 38.27%
+iter 6862: loss 3.0525, time 9982.32ms, mfu 38.26%
+iter 6863: loss 3.0578, time 9978.54ms, mfu 38.26%
+iter 6864: loss 3.0420, time 9981.74ms, mfu 38.26%
+iter 6865: loss 3.1272, time 9983.42ms, mfu 38.26%
+iter 6866: loss 2.8978, time 9983.67ms, mfu 38.26%
+iter 6867: loss 3.0432, time 9983.73ms, mfu 38.26%
+iter 6868: loss 2.9118, time 9981.03ms, mfu 38.25%
+iter 6869: loss 3.1155, time 9982.22ms, mfu 38.25%
+iter 6870: loss 3.1313, time 9980.83ms, mfu 38.25%
+iter 6871: loss 3.1122, time 9978.09ms, mfu 38.25%
+iter 6872: loss 2.9747, time 9975.18ms, mfu 38.26%
+iter 6873: loss 2.9589, time 9975.57ms, mfu 38.26%
+iter 6874: loss 3.2570, time 9973.72ms, mfu 38.26%
+iter 6875: loss 2.9045, time 9974.46ms, mfu 38.26%
+iter 6876: loss 2.9868, time 9976.42ms, mfu 38.26%
+iter 6877: loss 3.0566, time 9978.24ms, mfu 38.26%
+iter 6878: loss 3.0852, time 9975.46ms, mfu 38.26%
+iter 6879: loss 3.0312, time 9975.40ms, mfu 38.26%
+iter 6880: loss 3.0339, time 9976.58ms, mfu 38.26%
+iter 6881: loss 3.0578, time 9975.47ms, mfu 38.26%
+iter 6882: loss 3.0445, time 9977.95ms, mfu 38.26%
+iter 6883: loss 2.9600, time 9979.70ms, mfu 38.26%
+iter 6884: loss 2.9078, time 9983.07ms, mfu 38.26%
+iter 6885: loss 2.8839, time 9983.90ms, mfu 38.26%
+iter 6886: loss 3.1582, time 9984.55ms, mfu 38.26%
+iter 6887: loss 2.9846, time 9984.58ms, mfu 38.25%
+iter 6888: loss 3.0570, time 9987.81ms, mfu 38.25%
+iter 6889: loss 2.9882, time 9986.87ms, mfu 38.25%
+iter 6890: loss 3.0191, time 9987.48ms, mfu 38.25%
+iter 6891: loss 3.0231, time 9986.95ms, mfu 38.24%
+iter 6892: loss 2.9908, time 9985.94ms, mfu 38.24%
+iter 6893: loss 3.0532, time 9982.86ms, mfu 38.24%
+iter 6894: loss 2.9952, time 9983.12ms, mfu 38.24%
+iter 6895: loss 3.1146, time 9983.06ms, mfu 38.24%
+iter 6896: loss 2.9689, time 9980.55ms, mfu 38.24%
+iter 6897: loss 3.0132, time 9977.39ms, mfu 38.24%
+iter 6898: loss 3.1338, time 9973.52ms, mfu 38.25%
+iter 6899: loss 3.0990, time 9973.99ms, mfu 38.25%
+saving checkpoint to out-gpt2-medium/ckpt.pt (iter_num=6900, periodic 300)
+iter 6900: loss 3.0802, time 16977.78ms, mfu 36.67%
+iter 6901: loss 3.0400, time 9946.96ms, mfu 36.85%
+iter 6902: loss 2.9676, time 9945.67ms, mfu 37.00%
+iter 6903: loss 2.9429, time 9952.48ms, mfu 37.13%
+iter 6904: loss 3.1127, time 9956.92ms, mfu 37.26%
+iter 6905: loss 3.1341, time 9961.21ms, mfu 37.36%
+iter 6906: loss 2.9472, time 9968.65ms, mfu 37.46%
+iter 6907: loss 2.8975, time 9970.73ms, mfu 37.54%
+iter 6908: loss 3.0840, time 9980.06ms, mfu 37.61%
+iter 6909: loss 2.9377, time 9983.73ms, mfu 37.67%
+iter 6910: loss 3.0600, time 9986.23ms, mfu 37.73%
+iter 6911: loss 2.8601, time 9987.44ms, mfu 37.78%
+iter 6912: loss 3.0483, time 9991.39ms, mfu 37.82%
+iter 6913: loss 2.9494, time 9995.63ms, mfu 37.86%
+iter 6914: loss 3.2288, time 9990.53ms, mfu 37.89%
+iter 6915: loss 3.0795, time 9989.99ms, mfu 37.93%
+iter 6916: loss 3.0519, time 9988.46ms, mfu 37.96%
+iter 6917: loss 3.1378, time 9987.02ms, mfu 37.98%
+iter 6918: loss 3.0504, time 9986.63ms, mfu 38.01%
+iter 6919: loss 3.0589, time 9983.91ms, mfu 38.03%
+iter 6920: loss 3.1027, time 9978.69ms, mfu 38.05%
+iter 6921: loss 2.9500, time 9975.02ms, mfu 38.07%
+iter 6922: loss 3.0396, time 9973.58ms, mfu 38.10%
+iter 6923: loss 3.2074, time 9969.15ms, mfu 38.11%
+iter 6924: loss 2.8949, time 9969.32ms, mfu 38.13%
+iter 6925: loss 2.8082, time 9972.86ms, mfu 38.15%
+iter 6926: loss 3.0056, time 9972.66ms, mfu 38.16%
+iter 6927: loss 3.0028, time 9971.11ms, mfu 38.17%
+iter 6928: loss 2.9895, time 9971.99ms, mfu 38.18%
+iter 6929: loss 3.1627, time 9973.59ms, mfu 38.19%
+iter 6930: loss 3.1039, time 9974.00ms, mfu 38.20%
+iter 6931: loss 3.0411, time 9977.52ms, mfu 38.21%
+iter 6932: loss 3.0008, time 9980.15ms, mfu 38.21%
+iter 6933: loss 2.8772, time 9978.83ms, mfu 38.22%
+iter 6934: loss 2.9921, time 9978.93ms, mfu 38.22%
+iter 6935: loss 3.0195, time 9978.95ms, mfu 38.22%
+iter 6936: loss 2.9320, time 9980.43ms, mfu 38.23%
+iter 6937: loss 3.1735, time 9981.72ms, mfu 38.23%
+iter 6938: loss 3.0478, time 9984.07ms, mfu 38.23%
+iter 6939: loss 2.9178, time 9984.57ms, mfu 38.23%
+iter 6940: loss 3.0444, time 9985.84ms, mfu 38.23%
+iter 6941: loss 2.9671, time 9986.04ms, mfu 38.23%
+iter 6942: loss 2.9465, time 9983.87ms, mfu 38.23%
+iter 6943: loss 2.8243, time 9985.68ms, mfu 38.23%
+iter 6944: loss 3.0159, time 9985.38ms, mfu 38.23%
+iter 6945: loss 2.9379, time 9984.39ms, mfu 38.23%
+iter 6946: loss 3.0308, time 9984.37ms, mfu 38.23%
+iter 6947: loss 2.9652, time 9983.01ms, mfu 38.23%
+iter 6948: loss 3.0166, time 9983.36ms, mfu 38.23%
+iter 6949: loss 3.0832, time 9982.67ms, mfu 38.23%
+iter 6950: loss 3.1235, time 9981.75ms, mfu 38.24%
+iter 6951: loss 3.0814, time 9982.79ms, mfu 38.24%
+iter 6952: loss 3.1079, time 9978.43ms, mfu 38.24%
+iter 6953: loss 3.1097, time 9979.03ms, mfu 38.24%
+iter 6954: loss 3.0653, time 9980.08ms, mfu 38.24%
+iter 6955: loss 2.9645, time 9981.00ms, mfu 38.24%
+iter 6956: loss 2.9659, time 9977.79ms, mfu 38.24%
+iter 6957: loss 3.0483, time 9981.15ms, mfu 38.24%
+iter 6958: loss 2.9873, time 9983.65ms, mfu 38.24%
+iter 6959: loss 3.0032, time 9986.22ms, mfu 38.24%
+iter 6960: loss 2.9584, time 9977.17ms, mfu 38.24%
+iter 6961: loss 3.0330, time 9973.63ms, mfu 38.25%
+iter 6962: loss 3.0543, time 9971.04ms, mfu 38.25%
+iter 6963: loss 3.1064, time 9970.54ms, mfu 38.26%
+iter 6964: loss 3.0116, time 9974.92ms, mfu 38.26%
+iter 6965: loss 3.1260, time 9976.36ms, mfu 38.26%
+iter 6966: loss 2.9604, time 9975.51ms, mfu 38.26%
+iter 6967: loss 2.9380, time 9976.26ms, mfu 38.26%
+iter 6968: loss 2.9483, time 9975.37ms, mfu 38.26%
+iter 6969: loss 2.8905, time 9976.45ms, mfu 38.26%
+iter 6970: loss 2.9592, time 9973.73ms, mfu 38.26%
+iter 6971: loss 3.1198, time 9981.28ms, mfu 38.26%
+iter 6972: loss 3.0037, time 9978.74ms, mfu 38.26%
+iter 6973: loss 2.9507, time 9981.02ms, mfu 38.26%
+iter 6974: loss 3.0372, time 9980.92ms, mfu 38.26%
+iter 6975: loss 2.9675, time 9981.22ms, mfu 38.26%
+iter 6976: loss 3.0813, time 9983.21ms, mfu 38.26%
+iter 6977: loss 3.0225, time 9984.71ms, mfu 38.25%
+iter 6978: loss 2.9134, time 9981.78ms, mfu 38.25%
+iter 6979: loss 3.0722, time 9980.77ms, mfu 38.25%
+iter 6980: loss 2.9304, time 9980.52ms, mfu 38.25%
+iter 6981: loss 2.8506, time 9983.41ms, mfu 38.25%
+iter 6982: loss 2.9089, time 9984.27ms, mfu 38.25%
+iter 6983: loss 3.0341, time 9985.28ms, mfu 38.25%
+iter 6984: loss 3.0981, time 9978.91ms, mfu 38.25%
+iter 6985: loss 3.0695, time 9973.14ms, mfu 38.25%
+iter 6986: loss 3.0753, time 9967.84ms, mfu 38.26%
+iter 6987: loss 2.9277, time 9970.09ms, mfu 38.26%
+iter 6988: loss 2.9591, time 9967.40ms, mfu 38.26%
+iter 6989: loss 3.0944, time 9967.85ms, mfu 38.27%
+iter 6990: loss 2.9373, time 9970.30ms, mfu 38.27%
+iter 6991: loss 3.1053, time 9969.10ms, mfu 38.27%
+iter 6992: loss 2.9899, time 9972.31ms, mfu 38.27%
+iter 6993: loss 3.1947, time 9973.99ms, mfu 38.27%
+iter 6994: loss 2.8641, time 9976.48ms, mfu 38.27%
+iter 6995: loss 2.9302, time 9978.50ms, mfu 38.27%
+iter 6996: loss 3.0276, time 9978.04ms, mfu 38.27%
+iter 6997: loss 3.1201, time 9980.94ms, mfu 38.27%
+iter 6998: loss 2.8134, time 9980.38ms, mfu 38.27%
+iter 6999: loss 3.2069, time 9982.93ms, mfu 38.26%
+iter 7000: loss 3.1746, time 9982.95ms, mfu 38.26%
+iter 7001: loss 2.8535, time 9985.99ms, mfu 38.26%
+iter 7002: loss 2.9107, time 9987.89ms, mfu 38.25%
+iter 7003: loss 2.9589, time 9992.34ms, mfu 38.25%
+iter 7004: loss 3.0029, time 9991.94ms, mfu 38.25%
+iter 7005: loss 2.9557, time 9992.35ms, mfu 38.24%
+iter 7006: loss 2.9064, time 9981.87ms, mfu 38.24%
+iter 7007: loss 2.9869, time 9979.11ms, mfu 38.24%
+iter 7008: loss 2.9566, time 9967.24ms, mfu 38.25%
+iter 7009: loss 3.0249, time 9963.55ms, mfu 38.26%
+iter 7010: loss 2.8872, time 9962.88ms, mfu 38.26%
+iter 7011: loss 2.9214, time 9961.63ms, mfu 38.27%
+iter 7012: loss 2.8730, time 9965.52ms, mfu 38.27%
+iter 7013: loss 2.9800, time 9966.71ms, mfu 38.28%
+iter 7014: loss 2.9600, time 9967.78ms, mfu 38.28%
+iter 7015: loss 3.0624, time 9970.38ms, mfu 38.28%
+iter 7016: loss 2.9988, time 9971.88ms, mfu 38.28%
+iter 7017: loss 2.9456, time 9975.08ms, mfu 38.28%
+iter 7018: loss 3.0488, time 9979.17ms, mfu 38.28%
+iter 7019: loss 3.0533, time 9979.99ms, mfu 38.27%
+iter 7020: loss 3.0770, time 9985.71ms, mfu 38.27%
+iter 7021: loss 2.9667, time 9985.59ms, mfu 38.27%
+iter 7022: loss 2.9798, time 9986.02ms, mfu 38.26%
+iter 7023: loss 2.9848, time 9985.70ms, mfu 38.26%
+iter 7024: loss 3.0508, time 9983.35ms, mfu 38.26%
+iter 7025: loss 2.9764, time 9985.54ms, mfu 38.25%
+iter 7026: loss 2.7924, time 9982.62ms, mfu 38.25%
+iter 7027: loss 3.0191, time 9980.75ms, mfu 38.25%
+iter 7028: loss 3.1074, time 9981.13ms, mfu 38.25%
+iter 7029: loss 2.9436, time 9981.21ms, mfu 38.25%
+iter 7030: loss 2.9575, time 9981.34ms, mfu 38.25%
+iter 7031: loss 3.0710, time 9978.68ms, mfu 38.25%
+iter 7032: loss 3.0568, time 9978.32ms, mfu 38.25%
+iter 7033: loss 2.8957, time 9976.99ms, mfu 38.25%
+iter 7034: loss 2.9997, time 9975.01ms, mfu 38.26%
+iter 7035: loss 2.8956, time 9971.19ms, mfu 38.26%
+iter 7036: loss 2.9461, time 9971.52ms, mfu 38.26%
+iter 7037: loss 2.9995, time 9970.26ms, mfu 38.26%
+iter 7038: loss 3.0046, time 9971.38ms, mfu 38.27%
+iter 7039: loss 3.0309, time 9973.28ms, mfu 38.27%
+iter 7040: loss 3.0513, time 9973.27ms, mfu 38.27%
+iter 7041: loss 3.1243, time 9972.64ms, mfu 38.27%
+iter 7042: loss 2.9716, time 9970.93ms, mfu 38.27%
+iter 7043: loss 3.0312, time 9975.66ms, mfu 38.27%
+iter 7044: loss 2.9231, time 9973.79ms, mfu 38.27%
+iter 7045: loss 2.9535, time 9974.39ms, mfu 38.27%
+iter 7046: loss 3.0518, time 9976.96ms, mfu 38.27%
+iter 7047: loss 3.0997, time 9977.91ms, mfu 38.27%
+iter 7048: loss 3.2007, time 9977.49ms, mfu 38.27%
+iter 7049: loss 2.9194, time 9977.17ms, mfu 38.27%
+iter 7050: loss 3.1107, time 9977.07ms, mfu 38.27%
+iter 7051: loss 3.1072, time 9980.02ms, mfu 38.27%
+iter 7052: loss 2.8431, time 9978.91ms, mfu 38.27%
+iter 7053: loss 3.0137, time 9979.58ms, mfu 38.26%
+iter 7054: loss 3.1774, time 9986.85ms, mfu 38.26%
+iter 7055: loss 3.0223, time 9986.60ms, mfu 38.26%
+iter 7056: loss 2.9633, time 9983.87ms, mfu 38.26%
+iter 7057: loss 2.9540, time 9983.17ms, mfu 38.25%
+iter 7058: loss 3.1011, time 9977.67ms, mfu 38.25%
+iter 7059: loss 3.0293, time 9977.78ms, mfu 38.26%
+iter 7060: loss 3.0270, time 9977.19ms, mfu 38.26%
+iter 7061: loss 2.9964, time 9972.57ms, mfu 38.26%
+iter 7062: loss 3.0523, time 9972.67ms, mfu 38.26%
+iter 7063: loss 3.1156, time 9971.79ms, mfu 38.26%
+iter 7064: loss 2.9408, time 9972.80ms, mfu 38.27%
+iter 7065: loss 3.0216, time 9968.60ms, mfu 38.27%
+iter 7066: loss 3.0145, time 9969.03ms, mfu 38.27%
+iter 7067: loss 2.8221, time 9966.60ms, mfu 38.27%
+iter 7068: loss 2.9094, time 9966.24ms, mfu 38.28%
+iter 7069: loss 3.0276, time 9964.79ms, mfu 38.28%
+iter 7070: loss 2.8313, time 9968.52ms, mfu 38.28%
+iter 7071: loss 2.9934, time 9970.59ms, mfu 38.28%
+iter 7072: loss 3.1468, time 9973.01ms, mfu 38.28%
+iter 7073: loss 3.1610, time 9975.93ms, mfu 38.28%
+iter 7074: loss 2.9958, time 9980.88ms, mfu 38.28%
+iter 7075: loss 2.9859, time 9982.85ms, mfu 38.27%
+iter 7076: loss 3.0543, time 9983.01ms, mfu 38.27%
+iter 7077: loss 3.0002, time 9984.21ms, mfu 38.27%
+iter 7078: loss 3.1007, time 9984.05ms, mfu 38.26%
+iter 7079: loss 3.0468, time 9985.57ms, mfu 38.26%
+iter 7080: loss 2.9939, time 9980.27ms, mfu 38.26%
+iter 7081: loss 3.0198, time 9979.19ms, mfu 38.26%
+iter 7082: loss 3.0186, time 9976.65ms, mfu 38.26%
+iter 7083: loss 3.0785, time 9974.64ms, mfu 38.26%
+iter 7084: loss 3.0316, time 9974.81ms, mfu 38.26%
+iter 7085: loss 2.9309, time 9978.05ms, mfu 38.26%
+iter 7086: loss 2.9396, time 9978.78ms, mfu 38.26%
+iter 7087: loss 3.1650, time 9977.45ms, mfu 38.26%
+iter 7088: loss 2.8294, time 9981.49ms, mfu 38.26%
+iter 7089: loss 3.0686, time 9974.52ms, mfu 38.26%
+iter 7090: loss 3.1152, time 9974.89ms, mfu 38.26%
+iter 7091: loss 3.0562, time 9970.33ms, mfu 38.27%
+iter 7092: loss 3.0734, time 9971.69ms, mfu 38.27%
+iter 7093: loss 3.0249, time 9969.26ms, mfu 38.27%
+iter 7094: loss 2.9409, time 9969.25ms, mfu 38.27%
+iter 7095: loss 2.8045, time 9970.93ms, mfu 38.27%
+iter 7096: loss 2.9981, time 9966.66ms, mfu 38.28%
+iter 7097: loss 3.0087, time 9968.49ms, mfu 38.28%
+iter 7098: loss 3.0617, time 9969.72ms, mfu 38.28%
+iter 7099: loss 2.9778, time 9969.33ms, mfu 38.28%
+iter 7100: loss 3.0614, time 9969.35ms, mfu 38.28%
+saving checkpoint to out-gpt2-medium/ckpt.pt (iter_num=7101, final)
+=== PRETRAIN EXIT 0 at 2026年 11月 12日 星期四 02:19:11 CST ===
+iter 7100: loss 3.0614, time 9969.35ms, mfu 38.28%
+overriding: max_iters = 2000
+overriding: lr_decay_iters = 2000
+loaded data/sft/train.bin: 5,075,123 tokens
+loaded data/sft/val.bin: 104,533 tokens
+initializing from pretrained out-gpt2-medium/ckpt.pt
+/root/nanoGPT/train_sft.py:169: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  pre = torch.load(pretrained_ckpt, map_location=device)
+number of parameters: 353.55M
+/root/nanoGPT/train_sft.py:188: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.
+  scaler = torch.cuda.amp.GradScaler(enabled=(dtype == 'float16'))
+num decayed parameter tensors: 98, with 354,025,472 parameters
+num non-decayed parameter tensors: 49, with 50,176 parameters
+using fused AdamW: True
+SFT start: iter_num=0, batch=8x4x512 = 16,384 tok/step, lr=3e-05
+step 0: train loss 2.5446, val loss 2.5784
+iter 0: loss 2.5559, lr 5.88e-07, time 46818ms
+iter 10: loss 2.4850, lr 6.47e-06, time 355ms
+iter 20: loss 2.2159, lr 1.24e-05, time 355ms
+iter 30: loss 2.1866, lr 1.82e-05, time 356ms
+iter 40: loss 2.4946, lr 2.41e-05, time 356ms
+iter 50: loss 2.2765, lr 3.00e-05, time 357ms
+iter 60: loss 2.1462, lr 3.00e-05, time 357ms
+iter 70: loss 2.1120, lr 3.00e-05, time 358ms
+iter 80: loss 2.2101, lr 3.00e-05, time 359ms
+iter 90: loss 2.2453, lr 3.00e-05, time 358ms
+iter 100: loss 2.0901, lr 3.00e-05, time 358ms
+iter 110: loss 1.7847, lr 2.99e-05, time 359ms
+iter 120: loss 1.9105, lr 2.99e-05, time 359ms
+iter 130: loss 2.0590, lr 2.99e-05, time 359ms
+iter 140: loss 2.0707, lr 2.99e-05, time 359ms
+iter 150: loss 2.0253, lr 2.98e-05, time 359ms
+iter 160: loss 1.9555, lr 2.98e-05, time 359ms
+iter 170: loss 1.9380, lr 2.97e-05, time 359ms
+iter 180: loss 2.0773, lr 2.97e-05, time 359ms
+iter 190: loss 1.9060, lr 2.97e-05, time 359ms
+saving checkpoint to out-gpt2-medium-sft/ckpt.pt (iter_num=200, periodic 200)
+step 200: train loss 1.9655, val loss 2.1658
+saving checkpoint to out-gpt2-medium-sft/ckpt.pt (iter_num=200, best val)
+iter 200: loss 1.9384, lr 2.96e-05, time 14209ms
+iter 210: loss 1.9194, lr 2.96e-05, time 358ms
+iter 220: loss 1.7198, lr 2.95e-05, time 359ms
+iter 230: loss 1.9626, lr 2.94e-05, time 359ms
+iter 240: loss 1.9534, lr 2.94e-05, time 359ms
+iter 250: loss 1.8420, lr 2.93e-05, time 360ms
+iter 260: loss 1.8769, lr 2.92e-05, time 359ms
+iter 270: loss 2.0353, lr 2.92e-05, time 359ms
+iter 280: loss 1.8510, lr 2.91e-05, time 359ms
+iter 290: loss 1.9368, lr 2.90e-05, time 359ms
+iter 300: loss 1.9731, lr 2.89e-05, time 359ms
+iter 310: loss 1.8522, lr 2.88e-05, time 359ms
+iter 320: loss 1.6010, lr 2.87e-05, time 359ms
+iter 330: loss 2.1801, lr 2.86e-05, time 359ms
+iter 340: loss 1.8347, lr 2.86e-05, time 360ms
+iter 350: loss 1.7048, lr 2.85e-05, time 360ms
+iter 360: loss 1.9982, lr 2.84e-05, time 360ms
+iter 370: loss 1.9424, lr 2.82e-05, time 360ms
+iter 380: loss 1.7826, lr 2.81e-05, time 360ms
+iter 390: loss 1.8287, lr 2.80e-05, time 360ms
+saving checkpoint to out-gpt2-medium-sft/ckpt.pt (iter_num=400, periodic 200)
+step 400: train loss 1.7889, val loss 2.1166
+saving checkpoint to out-gpt2-medium-sft/ckpt.pt (iter_num=400, best val)
+iter 400: loss 1.7708, lr 2.79e-05, time 17356ms
+iter 410: loss 2.0713, lr 2.78e-05, time 357ms
+iter 420: loss 1.9523, lr 2.77e-05, time 358ms
+iter 430: loss 2.1240, lr 2.75e-05, time 358ms
+iter 440: loss 1.7455, lr 2.74e-05, time 358ms
+iter 450: loss 1.7614, lr 2.73e-05, time 358ms
+iter 460: loss 1.6687, lr 2.72e-05, time 359ms
+iter 470: loss 1.9668, lr 2.70e-05, time 359ms
+iter 480: loss 1.9182, lr 2.69e-05, time 359ms
+iter 490: loss 1.6596, lr 2.67e-05, time 359ms
+iter 500: loss 1.5104, lr 2.66e-05, time 359ms
+iter 510: loss 1.9559, lr 2.65e-05, time 359ms
+iter 520: loss 1.8260, lr 2.63e-05, time 359ms
+iter 530: loss 1.7803, lr 2.62e-05, time 360ms
+iter 540: loss 1.5810, lr 2.60e-05, time 359ms
+iter 550: loss 1.6305, lr 2.59e-05, time 360ms
+iter 560: loss 1.6766, lr 2.57e-05, time 360ms
+iter 570: loss 1.6619, lr 2.55e-05, time 360ms
+iter 580: loss 1.7764, lr 2.54e-05, time 360ms
+iter 590: loss 1.7952, lr 2.52e-05, time 360ms
+saving checkpoint to out-gpt2-medium-sft/ckpt.pt (iter_num=600, periodic 200)
+step 600: train loss 1.6161, val loss 2.1767
+iter 600: loss 1.6833, lr 2.50e-05, time 9849ms
+iter 610: loss 1.7460, lr 2.49e-05, time 359ms
+iter 620: loss 1.7724, lr 2.47e-05, time 359ms
+iter 630: loss 1.4935, lr 2.45e-05, time 359ms
+iter 640: loss 1.6351, lr 2.43e-05, time 360ms
+iter 650: loss 1.7206, lr 2.42e-05, time 360ms
+iter 660: loss 1.4598, lr 2.40e-05, time 359ms
+iter 670: loss 1.5091, lr 2.38e-05, time 360ms
+iter 680: loss 1.5945, lr 2.36e-05, time 360ms
+iter 690: loss 1.5403, lr 2.34e-05, time 360ms
+iter 700: loss 1.5834, lr 2.32e-05, time 360ms
+iter 710: loss 1.5848, lr 2.31e-05, time 360ms
+iter 720: loss 1.6014, lr 2.29e-05, time 360ms
+iter 730: loss 1.5373, lr 2.27e-05, time 360ms
+iter 740: loss 1.5947, lr 2.25e-05, time 360ms
+iter 750: loss 1.6495, lr 2.23e-05, time 360ms
+iter 760: loss 1.5667, lr 2.21e-05, time 360ms
+iter 770: loss 1.6219, lr 2.19e-05, time 360ms
+iter 780: loss 1.5126, lr 2.17e-05, time 361ms
+iter 790: loss 1.5776, lr 2.15e-05, time 360ms
+saving checkpoint to out-gpt2-medium-sft/ckpt.pt (iter_num=800, periodic 200)
+step 800: train loss 1.5563, val loss 2.1431
+iter 800: loss 1.3245, lr 2.13e-05, time 9437ms
+iter 810: loss 1.5084, lr 2.11e-05, time 359ms
+iter 820: loss 1.3916, lr 2.09e-05, time 361ms
+iter 830: loss 1.6110, lr 2.07e-05, time 360ms
+iter 840: loss 1.6371, lr 2.05e-05, time 360ms
+iter 850: loss 1.6372, lr 2.03e-05, time 360ms
+iter 860: loss 1.4520, lr 2.00e-05, time 359ms
+iter 870: loss 1.5790, lr 1.98e-05, time 359ms
+iter 880: loss 1.4512, lr 1.96e-05, time 359ms
+iter 890: loss 1.5677, lr 1.94e-05, time 360ms
+iter 900: loss 1.4407, lr 1.92e-05, time 360ms
+iter 910: loss 1.5261, lr 1.90e-05, time 360ms
+iter 920: loss 1.4349, lr 1.88e-05, time 360ms
+iter 930: loss 1.4632, lr 1.86e-05, time 360ms
+iter 940: loss 1.5030, lr 1.83e-05, time 360ms
+iter 950: loss 1.5645, lr 1.81e-05, time 360ms
+iter 960: loss 1.4366, lr 1.79e-05, time 360ms
+iter 970: loss 1.5831, lr 1.77e-05, time 360ms
+iter 980: loss 1.5268, lr 1.75e-05, time 360ms
+iter 990: loss 1.1957, lr 1.73e-05, time 360ms
+saving checkpoint to out-gpt2-medium-sft/ckpt.pt (iter_num=1000, periodic 200)
+step 1000: train loss 1.4036, val loss 2.2236
+iter 1000: loss 1.3778, lr 1.70e-05, time 9231ms
+iter 1010: loss 1.2365, lr 1.68e-05, time 359ms
+iter 1020: loss 1.4959, lr 1.66e-05, time 359ms
+iter 1030: loss 1.1351, lr 1.64e-05, time 359ms
+iter 1040: loss 1.3345, lr 1.62e-05, time 359ms
+iter 1050: loss 1.7073, lr 1.60e-05, time 359ms
+iter 1060: loss 1.4037, lr 1.57e-05, time 359ms
+iter 1070: loss 1.3577, lr 1.55e-05, time 360ms
+iter 1080: loss 1.6170, lr 1.53e-05, time 360ms
+iter 1090: loss 1.4262, lr 1.51e-05, time 360ms
+iter 1100: loss 1.3221, lr 1.49e-05, time 360ms
+iter 1110: loss 1.3051, lr 1.47e-05, time 360ms
+iter 1120: loss 1.2692, lr 1.44e-05, time 359ms
+iter 1130: loss 1.2270, lr 1.42e-05, time 360ms
+iter 1140: loss 1.3946, lr 1.40e-05, time 360ms
+iter 1150: loss 1.4287, lr 1.38e-05, time 360ms
+iter 1160: loss 1.3653, lr 1.36e-05, time 360ms
+iter 1170: loss 1.2629, lr 1.34e-05, time 360ms
+iter 1180: loss 1.3574, lr 1.32e-05, time 360ms
+iter 1190: loss 1.1779, lr 1.30e-05, time 361ms
+saving checkpoint to out-gpt2-medium-sft/ckpt.pt (iter_num=1200, periodic 200)
+step 1200: train loss 1.3583, val loss 2.2959
+iter 1200: loss 1.3039, lr 1.27e-05, time 9043ms
+iter 1210: loss 1.4860, lr 1.25e-05, time 359ms
+iter 1220: loss 1.3486, lr 1.23e-05, time 359ms
+iter 1230: loss 1.4510, lr 1.21e-05, time 360ms
+iter 1240: loss 1.5068, lr 1.19e-05, time 359ms
+iter 1250: loss 1.1693, lr 1.17e-05, time 360ms
+iter 1260: loss 1.3408, lr 1.15e-05, time 359ms
+iter 1270: loss 1.1090, lr 1.13e-05, time 359ms
+iter 1280: loss 1.3864, lr 1.11e-05, time 359ms
+iter 1290: loss 1.1365, lr 1.09e-05, time 359ms
+iter 1300: loss 1.2335, lr 1.07e-05, time 359ms
+iter 1310: loss 1.2626, lr 1.05e-05, time 359ms
+iter 1320: loss 1.4452, lr 1.03e-05, time 359ms
+iter 1330: loss 1.2252, lr 1.01e-05, time 359ms
+iter 1340: loss 1.4783, lr 9.94e-06, time 360ms
+iter 1350: loss 1.3574, lr 9.75e-06, time 360ms
+iter 1360: loss 1.2298, lr 9.56e-06, time 359ms
+iter 1370: loss 1.2497, lr 9.38e-06, time 360ms
+iter 1380: loss 1.5336, lr 9.19e-06, time 360ms
+iter 1390: loss 1.2805, lr 9.01e-06, time 360ms
+saving checkpoint to out-gpt2-medium-sft/ckpt.pt (iter_num=1400, periodic 200)
+step 1400: train loss 1.2732, val loss 2.2977
+iter 1400: loss 1.1204, lr 8.83e-06, time 8967ms
+iter 1410: loss 1.1954, lr 8.65e-06, time 359ms
+iter 1420: loss 1.2190, lr 8.48e-06, time 359ms
+iter 1430: loss 1.2121, lr 8.30e-06, time 359ms
+iter 1440: loss 1.3681, lr 8.13e-06, time 359ms
+iter 1450: loss 1.2698, lr 7.96e-06, time 360ms
+iter 1460: loss 1.0134, lr 7.79e-06, time 359ms
+iter 1470: loss 1.4084, lr 7.63e-06, time 359ms
+iter 1480: loss 1.2419, lr 7.47e-06, time 360ms
+iter 1490: loss 1.0337, lr 7.31e-06, time 359ms
+iter 1500: loss 1.1341, lr 7.15e-06, time 359ms
+iter 1510: loss 1.3490, lr 6.99e-06, time 359ms
+iter 1520: loss 1.1940, lr 6.84e-06, time 360ms
+iter 1530: loss 1.1520, lr 6.69e-06, time 359ms
+iter 1540: loss 1.1861, lr 6.54e-06, time 360ms
+iter 1550: loss 1.4633, lr 6.40e-06, time 360ms
+iter 1560: loss 1.1173, lr 6.25e-06, time 360ms
+iter 1570: loss 1.3624, lr 6.11e-06, time 360ms
+iter 1580: loss 0.9884, lr 5.97e-06, time 360ms
+iter 1590: loss 1.2775, lr 5.84e-06, time 360ms
+saving checkpoint to out-gpt2-medium-sft/ckpt.pt (iter_num=1600, periodic 200)
+step 1600: train loss 1.2250, val loss 2.2859
+iter 1600: loss 1.1748, lr 5.71e-06, time 8963ms
+iter 1610: loss 1.1447, lr 5.58e-06, time 359ms
+iter 1620: loss 1.2227, lr 5.45e-06, time 359ms
+iter 1630: loss 1.1410, lr 5.33e-06, time 359ms
+iter 1640: loss 1.3658, lr 5.21e-06, time 359ms
+iter 1650: loss 1.2268, lr 5.09e-06, time 359ms
+iter 1660: loss 1.3605, lr 4.98e-06, time 359ms
+iter 1670: loss 1.0566, lr 4.86e-06, time 360ms
+iter 1680: loss 1.1253, lr 4.75e-06, time 359ms
+iter 1690: loss 1.4054, lr 4.65e-06, time 360ms
+iter 1700: loss 1.2100, lr 4.55e-06, time 360ms
+iter 1710: loss 1.2511, lr 4.45e-06, time 359ms
+iter 1720: loss 1.1253, lr 4.35e-06, time 360ms
+iter 1730: loss 1.3400, lr 4.26e-06, time 360ms
+iter 1740: loss 1.2035, lr 4.17e-06, time 360ms
+iter 1750: loss 1.1735, lr 4.08e-06, time 360ms
+iter 1760: loss 1.2941, lr 4.00e-06, time 360ms
+iter 1770: loss 1.2418, lr 3.92e-06, time 360ms
+iter 1780: loss 1.2415, lr 3.84e-06, time 360ms
+iter 1790: loss 1.3030, lr 3.77e-06, time 360ms
+saving checkpoint to out-gpt2-medium-sft/ckpt.pt (iter_num=1800, periodic 200)
+step 1800: train loss 1.2095, val loss 2.2876
+iter 1800: loss 1.2486, lr 3.69e-06, time 8967ms
+iter 1810: loss 1.0761, lr 3.63e-06, time 359ms
+iter 1820: loss 1.4066, lr 3.56e-06, time 359ms
+iter 1830: loss 1.4599, lr 3.50e-06, time 359ms
+iter 1840: loss 1.1869, lr 3.45e-06, time 359ms
+iter 1850: loss 1.0921, lr 3.39e-06, time 359ms
+iter 1860: loss 1.1455, lr 3.34e-06, time 359ms
+iter 1870: loss 1.0193, lr 3.30e-06, time 359ms
+iter 1880: loss 1.1771, lr 3.25e-06, time 359ms
+iter 1890: loss 1.1947, lr 3.21e-06, time 359ms
+iter 1900: loss 1.2422, lr 3.17e-06, time 359ms
+iter 1910: loss 1.3743, lr 3.14e-06, time 360ms
+iter 1920: loss 1.2889, lr 3.11e-06, time 359ms
+iter 1930: loss 1.3352, lr 3.09e-06, time 360ms
+iter 1940: loss 1.1220, lr 3.06e-06, time 360ms
+iter 1950: loss 1.1269, lr 3.04e-06, time 360ms
+iter 1960: loss 1.1220, lr 3.03e-06, time 360ms
+iter 1970: loss 1.0613, lr 3.02e-06, time 360ms
+iter 1980: loss 1.0888, lr 3.01e-06, time 361ms
+iter 1990: loss 1.2639, lr 3.00e-06, time 360ms
+saving checkpoint to out-gpt2-medium-sft/ckpt.pt (iter_num=2000, periodic 200)
+step 2000: train loss 1.1933, val loss 2.3375
+iter 2000: loss 1.1755, lr 3.00e-06, time 9837ms
+saving checkpoint to out-gpt2-medium-sft/ckpt.pt (iter_num=2001, final)
+=== SFT EXIT 0 at 2026年 11月 12日 星期四 02:34:05 CST ===
+=== SAMPLE: tips ===
+Overriding: out_dir = out-gpt2-medium-sft
+Overriding: num_samples = 1
+Overriding: max_new_tokens = 160
+Overriding: temperature = 0.7
+Overriding: top_k = 50
+Overriding: start = Below is an instruction that describes a task.
+
+### Instruction:
+Give three tips for staying healthy.
+
+### Response:
+/root/nanoGPT/sample.py:38: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  checkpoint = torch.load(ckpt_path, map_location=device)
+number of parameters: 353.55M
+No meta.pkl found, assuming GPT-2 encodings...
+Below is an instruction that describes a task.
+
+### Instruction:
+Give three tips for staying healthy.
+
+### Response: 
+1. Get enough sleep – getting enough sleep is important for both physical and mental health. 
+2. Exercise regularly – Getting regular exercise has been linked to improved mental and physical health. 
+3. Get enough sleep – Lack of sleep can impair cognitive function, leading to fatigue and depression.<|endoftext|>Happiness is a state of mind that can be expressed as a sense of peace and contentment. It can be seen as a state of being full of joy, contentment, and peace. Happiness can come from a variety of sources, including life experiences, money, material possessions, relationships, and other people.<|endoftext|>Fruit and Vegetable Variety: Apples, bananas, apples, carrots, red bell peppers.
+Vegetables: kale, spinach, Brussels sprouts,
+---------------
+=== SAMPLE: translate ===
+Overriding: out_dir = out-gpt2-medium-sft
+Overriding: num_samples = 1
+Overriding: max_new_tokens = 80
+Overriding: temperature = 0.7
+Overriding: top_k = 50
+Overriding: start = Below is an instruction that describes a task.
+
+### Instruction:
+Translate the word "apple" into Chinese.
+
+### Response:
+/root/nanoGPT/sample.py:38: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  checkpoint = torch.load(ckpt_path, map_location=device)
+number of parameters: 353.55M
+No meta.pkl found, assuming GPT-2 encodings...
+Below is an instruction that describes a task.
+
+### Instruction:
+Translate the word "apple" into Chinese.
+
+### Response: “apple” is a common abbreviation for “apple”.<|endoftext|>GPT models are powerful language models that can generate human-like text, generate natural-sounding dialogue, and generate natural language responses. These models have the ability to learn given their data, data, and context. They can be used to generate text, respond to queries and generate natural language responses. GPT
+---------------
+=== WRAPUP DONE 2026年 11月 12日 星期四 02:34:30 CST ===

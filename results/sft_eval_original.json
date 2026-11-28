@@ -1,0 +1,12 @@
+{
+  "checkpoint": "out-gpt2-medium-sft/ckpt_best.pt",
+  "iter_num": 550,
+  "loss_mask": null,
+  "answer_loss": 2.112184647695645,
+  "answer_ppl": 8.26628048341466,
+  "answer_tokens": 61080,
+  "full_loss": 2.7747516256247837,
+  "full_ppl": 16.034643906365428,
+  "full_tokens": 103936,
+  "elapsed_sec": 1.3
+}

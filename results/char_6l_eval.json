@@ -1,0 +1,43 @@
+{
+  "checkpoint": "out-char-6l-best/ckpt.pt",
+  "iter_num": 1750,
+  "best_val_loss": 1.380869746208191,
+  "model_args": {
+    "n_layer": 6,
+    "n_head": 6,
+    "n_embd": 384,
+    "block_size": 256,
+    "bias": false,
+    "vocab_size": 65,
+    "dropout": 0.2
+  },
+  "parameters": 10745088,
+  "metrics": {
+    "train": {
+      "loss": 1.0960208116456946,
+      "perplexity": 2.992235633866266,
+      "tokens": 1003776
+    },
+    "val": {
+      "loss": 1.3789726468275219,
+      "perplexity": 3.9708200966432763,
+      "tokens": 55552
+    },
+    "test": {
+      "loss": 1.5395513437860022,
+      "perplexity": 4.662497942980372,
+      "tokens": 55552
+    }
+  },
+  "generation": {
+    "prompt": "ROMEO:",
+    "seed": 1337,
+    "temperature": 0.8,
+    "top_k": 200,
+    "max_new_tokens": 300,
+    "sample": "ROMEO:\nNow, by this wrong'd with them again.\nBut they are not the gates such at the world:\nThe cedal hoate are not a king's rezord;\nBut thereof is my covert's will, even well not will it.\n\nBENVOLIO:\nBe it possible with selfsame tears them, once how\nSuch as she would love us to do't, and whom\nI should that"
+  },
+  "device": "NVIDIA GeForce RTX 4090",
+  "torch": "2.5.0+cu124",
+  "time": "2026-11-28 11:41:07"
+}

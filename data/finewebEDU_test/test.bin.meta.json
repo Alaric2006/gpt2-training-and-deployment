@@ -1,0 +1,13 @@
+{
+  "source_parquet": "/root/nanoGPT_1GPU_SPEEDRUN/data/parquet_more/shard_00050.parquet",
+  "source_sha256": "c912eb31b19049ae866769a8d02f52b878c905c70573a077de3d7816a6b54663",
+  "output_bin": "/root/nanoGPT/data/finewebEDU_test/test.bin",
+  "output_sha256": "c1d8cb093993791f22ff9d4688817a40539eea202a0aab76795c6b1b22551637",
+  "documents": 4913,
+  "tokens": 5000000,
+  "max_tokens": 5000000,
+  "tokenizer": "tiktoken gpt2",
+  "created": "2026-11-28 11:17:30",
+  "elapsed_sec": 1.9,
+  "note": "Unused FineWebEdu shard; did not participate in training or model selection."
+}

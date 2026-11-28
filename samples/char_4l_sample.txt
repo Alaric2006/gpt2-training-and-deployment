@@ -1,0 +1,11 @@
+﻿prompt=ROMEO:
+seed=1337, temperature=0.8, top_k=200, max_new_tokens=300
+
+ROMEO:
+All that did swear that fear me in thy behalf.
+Still thou all and bar thy foul sword.
+Where is was, away! what fares of hence, or shall win
+This vain world, and in the neck that Henry lives,
+How the next wayward well and tears thee, on him sprangle,
+And why he's a shepherd's lady's death, and tell 
+

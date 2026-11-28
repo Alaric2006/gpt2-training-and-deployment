@@ -1,0 +1,48 @@
+{
+  "purpose": "本轮独立复评：用包内权重在 CPU/fp32 上重跑，核对 results/char_*_eval.json 的原始 CUDA 记录",
+  "command": "python scripts/eval_char.py --ckpt checkpoints/char_4l_model.pt --out results/recheck_char_4l_cpu.json",
+  "device_env": "Windows 11 / Python 3.11.18 conda dsforge / PyTorch 2.15.0+cpu / numpy 2.4.6 / CUDA 不可用",
+  "seed": 1337,
+  "checkpoint": "checkpoints/char_4l_model.pt",
+  "iter_num": 2750,
+  "best_val_loss": 1.376104474067688,
+  "model_args": {
+    "n_layer": 4,
+    "n_head": 6,
+    "n_embd": 384,
+    "block_size": 256,
+    "bias": false,
+    "vocab_size": 65,
+    "dropout": 0.2
+  },
+  "parameters": 7204608,
+  "metrics": {
+    "train": {
+      "loss": 1.034804342961135,
+      "perplexity": 2.814555494153891,
+      "tokens": 1003776
+    },
+    "val": {
+      "loss": 1.378780277093984,
+      "perplexity": 3.9700563045069592,
+      "tokens": 55552
+    },
+    "test": {
+      "loss": 1.5771553285660282,
+      "perplexity": 4.841164682043637,
+      "tokens": 55552
+    }
+  },
+  "evaluation_protocol": "每个分区单独处理：按 block_size 不重叠切窗（stride=block_size），窗口末尾不足 block_size+1 的尾段丢弃；loss 为按有效目标 token 加权的交叉熵总和/总 token 数",
+  "generation": {
+    "prompt": "ROMEO:",
+    "seed": 1337,
+    "temperature": 0.8,
+    "top_k": 200,
+    "max_new_tokens": 300,
+    "sample": "ROMEO:\nWhat didst thou here?\n\nFROTH:\nThou hast not here, when thou wilt possess thy blood?\n\nPOMPEY:\nI am in a thousand and strange the man is more without him;\n'Tis a right and not such as engross in\nhis mortal were enroll'd before his own southway.\n\nLEONTES:\nWe will be satisfied; though art\nThe which the"
+  },
+  "device": "cpu",
+  "torch": "2.15.0+cpu",
+  "time": "2026-11-28 17:24:16"
+}

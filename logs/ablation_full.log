@@ -1,0 +1,76 @@
+overriding: out_dir = out-sft-ablation-full
+overriding: max_iters = 600
+overriding: lr_decay_iters = 600
+overriding: warmup_iters = 50
+overriding: eval_interval = 50
+overriding: save_interval = 100
+overriding: log_interval = 20
+overriding: loss_mask = 0
+loaded data/sft/train.bin: 5,075,123 tokens
+loaded data/sft/val.bin: 104,533 tokens
+initializing from pretrained out-gpt2-medium/ckpt.pt
+/root/nanoGPT/train_sft_ablation.py:173: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  pre = torch.load(pretrained_ckpt, map_location=device)
+number of parameters: 353.55M
+/root/nanoGPT/train_sft_ablation.py:192: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.
+  scaler = torch.cuda.amp.GradScaler(enabled=(dtype == 'float16'))
+num decayed parameter tensors: 98, with 354,025,472 parameters
+num non-decayed parameter tensors: 49, with 50,176 parameters
+using fused AdamW: True
+SFT start: iter_num=0, batch=8x4x512 = 16,384 tok/step, lr=3e-05, loss_mask=0
+step 0: train loss 3.0750, val loss 3.0586
+iter 0: loss 3.0490, lr 5.88e-07, time 17350ms
+iter 20: loss 1.9698, lr 1.24e-05, time 343ms
+iter 40: loss 1.9949, lr 2.41e-05, time 345ms
+step 50: train loss 1.7872, val loss 1.8591
+saving checkpoint to out-sft-ablation-full/ckpt_best.pt (iter_num=50, best val)
+iter 60: loss 1.8123, lr 3.00e-05, time 344ms
+iter 80: loss 1.9150, lr 2.98e-05, time 345ms
+saving checkpoint to out-sft-ablation-full/ckpt.pt (iter_num=100, periodic 100)
+step 100: train loss 1.7145, val loss 1.7521
+saving checkpoint to out-sft-ablation-full/ckpt_best.pt (iter_num=100, best val)
+iter 100: loss 1.6345, lr 2.95e-05, time 14454ms
+iter 120: loss 1.7575, lr 2.89e-05, time 345ms
+iter 140: loss 1.6121, lr 2.83e-05, time 346ms
+step 150: train loss 1.6794, val loss 1.7663
+iter 160: loss 1.6728, lr 2.74e-05, time 346ms
+iter 180: loss 1.5297, lr 2.64e-05, time 347ms
+saving checkpoint to out-sft-ablation-full/ckpt.pt (iter_num=200, periodic 100)
+step 200: train loss 1.6457, val loss 1.7365
+saving checkpoint to out-sft-ablation-full/ckpt_best.pt (iter_num=200, best val)
+iter 200: loss 1.7131, lr 2.53e-05, time 17488ms
+iter 220: loss 1.5318, lr 2.41e-05, time 345ms
+iter 240: loss 1.7813, lr 2.28e-05, time 346ms
+step 250: train loss 1.6064, val loss 1.7107
+saving checkpoint to out-sft-ablation-full/ckpt_best.pt (iter_num=250, best val)
+iter 260: loss 1.6411, lr 2.14e-05, time 345ms
+iter 280: loss 1.4369, lr 1.99e-05, time 346ms
+saving checkpoint to out-sft-ablation-full/ckpt.pt (iter_num=300, periodic 100)
+step 300: train loss 1.6121, val loss 1.7244
+iter 300: loss 1.4925, lr 1.84e-05, time 8461ms
+iter 320: loss 1.5744, lr 1.69e-05, time 346ms
+iter 340: loss 1.5613, lr 1.53e-05, time 346ms
+step 350: train loss 1.5656, val loss 1.7131
+iter 360: loss 1.6999, lr 1.38e-05, time 346ms
+iter 380: loss 1.8018, lr 1.23e-05, time 347ms
+saving checkpoint to out-sft-ablation-full/ckpt.pt (iter_num=400, periodic 100)
+step 400: train loss 1.5426, val loss 1.7415
+iter 400: loss 1.4838, lr 1.09e-05, time 8982ms
+iter 420: loss 1.6311, lr 9.53e-06, time 347ms
+iter 440: loss 1.4121, lr 8.26e-06, time 347ms
+step 450: train loss 1.5352, val loss 1.7130
+iter 460: loss 1.6037, lr 7.09e-06, time 347ms
+iter 480: loss 1.4768, lr 6.05e-06, time 347ms
+saving checkpoint to out-sft-ablation-full/ckpt.pt (iter_num=500, periodic 100)
+step 500: train loss 1.5336, val loss 1.7123
+iter 500: loss 1.5482, lr 5.14e-06, time 8983ms
+iter 520: loss 1.5894, lr 4.39e-06, time 347ms
+iter 540: loss 1.5387, lr 3.79e-06, time 347ms
+step 550: train loss 1.5174, val loss 1.6829
+saving checkpoint to out-sft-ablation-full/ckpt_best.pt (iter_num=550, best val)
+iter 560: loss 1.4998, lr 3.35e-06, time 346ms
+iter 580: loss 1.4602, lr 3.09e-06, time 346ms
+saving checkpoint to out-sft-ablation-full/ckpt.pt (iter_num=600, periodic 100)
+step 600: train loss 1.5061, val loss 1.7131
+iter 600: loss 1.4917, lr 3.00e-06, time 9432ms
+saving checkpoint to out-sft-ablation-full/ckpt.pt (iter_num=601, final)

@@ -1,0 +1,11 @@
+SFT 输出示例（355M，第二轮第 550 步 best，FP16 本地运行）
+
+问：What is the capital of France?
+答：The capital of France is Paris, and it has a population of over 5.000 million.
+
+说明：
+- 首都是正确的；人口数字不可靠，属于模型编造。
+- 健康建议题能输出带编号的英文列表，但每次采样条数会变化。
+- 翻译题没有正确输出“苹果”；中文输入没有得到有意义回答。
+- 多轮追问不可用，因为训练数据是相互独立的单轮指令对，SFT 上下文被裁到 512 token。
+

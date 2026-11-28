@@ -1,0 +1,23 @@
+{
+  "model_args": {
+    "n_layer": 4,
+    "n_head": 6,
+    "n_embd": 384,
+    "block_size": 256,
+    "bias": false,
+    "vocab_size": 65,
+    "dropout": 0.2
+  },
+  "iter_num": 2750,
+  "best_val_loss": 1.376104474067688,
+  "parameters": 7204608,
+  "parameters_note": "总参数=可训练参数=7,204,608。依据：logs/char_4l_best.log 中 decayed 7,201,152 + non-decayed 3,456，以及 checkpoints/char_4l_model.pt 加载后 sum(p.numel())=7,204,608。旧派生副本误记为 7,229,568，同样是把绑定的 wte/lm_head 重复计了一次（+24,960）。",
+  "parameters_derived_old": 7229568,
+  "vocab_size_breakdown": {
+    "wte_lm_head_tied": 24960,
+    "wpe": 98304,
+    "per_layer": 1658880,
+    "n_layer": 4,
+    "ln_f": 768
+  }
+}
